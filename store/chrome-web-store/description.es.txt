@@ -1,0 +1,30 @@
+Better Browser permite que cualquier agente de IA trabaje en tu propio navegador. No te ata a un proveedor de IA ni a una app de agente: si tu agente habla Model Context Protocol (MCP), puede usar tu perfil de Chrome o Brave. Usa Claude Code hoy, Codex mañana, y Cursor o Antigravity en otro proyecto. El navegador, tus sesiones iniciadas y la extensión siguen siendo los mismos, así que eliges lo que mejor funcione para cada flujo de trabajo.
+
+Por qué Better Browser
+• Cualquier agente MCP: funciona con cualquier cliente que pueda iniciar un servidor MCP por stdio, como Claude Code, Codex CLI, Cursor y Antigravity CLI.
+• Tu perfil real: el agente usa los sitios en los que ya iniciaste sesión, sin puerto de depuración remota ni un navegador automatizado aparte.
+• Un grupo de pestañas por conversación: cada chat tiene su propio grupo BetterBrowser. El agente solo ve y controla las pestañas de su grupo. Tus otras pestañas quedan fuera de su alcance.
+• Código abierto y autoalojado: el servidor MCP y el puente se ejecutan en tu computadora. Sin cuenta, sin servicio en la nube, sin suscripción.
+
+Qué puede hacer el agente
+• Abrir, listar, seleccionar, cerrar y navegar pestañas de su grupo
+• Leer el texto y los campos de la página
+• Hacer clic en enlaces y botones y rellenar formularios, con un puntero virtual visible
+• Tomar una captura del área visible o de la página completa
+• Grabar un video corto en WebM de la pestaña de la sesión
+
+Tú tienes el control
+• Mientras un agente controla pestañas, las páginas muestran "BetterBrowser está controlando este navegador"
+• Pausar bloquea todas las conversaciones a la vez. Reanudar continúa.
+• Renovar token revoca el acceso de inmediato
+• Un historial local guarda las últimas 200 acciones, con hora, sitio y resultado
+
+Cómo empezar
+1. Instala el servidor MCP desde github.com/redvulps/better-browser (Node.js 22.13 o posterior) y regístralo en tu agente.
+2. Pide a tu agente que liste los navegadores disponibles.
+3. Abre la extensión, muestra el token de acceso y dáselo al agente una vez para emparejarlo.
+4. Pide al agente que abra un sitio.
+La extensión no hace nada por sí sola hasta que la emparejas con un agente.
+
+Privacidad
+Better Browser no tiene servidores, analíticas ni rastreo. El contenido de las páginas va solo a la dirección de puente que configures, que por defecto es tu propia computadora. Los puentes remotos requieren TLS (wss://). Política de privacidad: https://github.com/redvulps/better-browser/blob/main/PRIVACY.md

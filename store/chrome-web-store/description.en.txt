@@ -1,0 +1,30 @@
+Better Browser lets any AI agent work in your own browser. It does not tie you to one AI provider or one agent app: if your agent speaks the Model Context Protocol (MCP), it can use your Chrome or Brave profile. Use Claude Code today, Codex tomorrow, and Cursor or Antigravity in another project. The browser, your sign-ins and the extension stay the same, so you can pick whatever works best for each workflow.
+
+Why Better Browser
+• Any MCP agent: works with any client that can launch an MCP server over stdio, such as Claude Code, Codex CLI, Cursor and Antigravity CLI.
+• Your real profile: the agent uses the sites you are already signed in to, without a remote debugging port or a separate automated browser.
+• One tab group per conversation: each chat gets its own BetterBrowser tab group. The agent only sees and controls the tabs in its group. Your other tabs stay out of reach.
+• Open source and self-hosted: the MCP server and the bridge run on your computer. No account, no cloud service, no subscription.
+
+What the agent can do
+• Open, list, select, close and navigate tabs in its group
+• Read page text and form controls
+• Click links and buttons and fill out forms, with a visible virtual pointer
+• Take a screenshot of the visible area or of the full page
+• Record a short WebM video of the session tab
+
+You stay in control
+• While an agent controls tabs, pages show "BetterBrowser is controlling this browser"
+• Pause blocks every conversation at once. Resume continues.
+• Rotate token revokes access immediately
+• A local history keeps the last 200 actions with time, site and result
+
+Getting started
+1. Install the MCP server from github.com/redvulps/better-browser (Node.js 22.13 or later) and register it with your agent.
+2. Ask your agent to list the available browsers.
+3. Open the extension, show the access token and give it to the agent once to pair.
+4. Ask the agent to open a site.
+The extension does nothing on its own until you pair it with an agent.
+
+Privacy
+Better Browser has no servers, analytics or tracking. Page content goes only to the bridge address you set, which is your own computer by default. Remote bridges require TLS (wss://). Privacy policy: https://github.com/redvulps/better-browser/blob/main/PRIVACY.md
