@@ -12,7 +12,7 @@
   "actionRecordStart": { "message": "Start recording" },
   "actionRecordStop": { "message": "Stop recording" },
   "languageTag": { "message": "en" },
-  "extensionDescription": { "message": "Connect an MCP agent to Chrome or Brave to open, read, and control tabs in a separate group for each conversation." },
+  "extensionDescription": { "message": "Let any MCP agent open, read and control tabs in your Chrome or Brave, in a separate tab group for each conversation." },
   "controlNotice": { "message": "BetterBrowser is controlling this browser" },
   "loading": { "message": "Loading" },
   "browserName": { "message": "Name shown to the agent" },

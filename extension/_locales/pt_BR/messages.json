@@ -12,7 +12,7 @@
   "actionRecordStart": { "message": "Iniciar gravação" },
   "actionRecordStop": { "message": "Parar gravação" },
   "languageTag": { "message": "pt-BR" },
-  "extensionDescription": { "message": "Conecte um agente MCP ao Chrome ou Brave para abrir, ler e controlar abas em um grupo por conversa." },
+  "extensionDescription": { "message": "Deixe qualquer agente MCP abrir, ler e controlar abas no seu Chrome ou Brave, em um grupo separado para cada conversa." },
   "controlNotice": { "message": "BetterBrowser está controlando este navegador" },
   "loading": { "message": "Carregando" },
   "browserName": { "message": "Nome na lista do agente" },
