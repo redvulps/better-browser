@@ -101,7 +101,7 @@ Open a chat in Agent mode and ask “List the browsers available through Better 
 
 For an unpacked build, open `chrome://extensions` or `brave://extensions` in the profile you want to use. Enable **Developer mode**, click **Load unpacked**, and select `dist/extension`. If the browser runs on another computer, copy that directory there first.
 
-The extension follows your browser’s interface language. It supports English and Brazilian Portuguese and uses English for other languages.
+The extension follows your browser’s interface language. It supports English, Brazilian Portuguese, and Spanish, and uses English for other languages.
 
 1. Open the extension. You can give the browser a name and click **Save**. The popup displays the same browser ID you’ll see in the chat.
 2. Ask your agent to “List the browsers available through Better Browser.” In Agy, you can also enter `/better-browser`. At the default address, the MCP server starts a local bridge as needed. It may take a few seconds for the browser to appear on first use.
@@ -136,6 +136,8 @@ Set the bridge address in the extension popup to `wss://agent.example.net:8717/b
 ## Browser control and history
 
 The extension keeps its token in local storage. The MCP server authenticates requests to the bridge with that browser’s token. The browser and the bridge use a mutual HMAC challenge to verify possession of the token before commands run. Browser discovery exposes each connected browser’s name and ID, including while control is paused. You can keep the browser’s remote debugging port closed.
+
+The extension sends page content only to the bridge you configure and collects no analytics. Read the [privacy policy](PRIVACY.md) for details.
 
 **Pause** blocks commands from every conversation until you click **Resume**. **Rotate token** revokes the credential and access to current groups. The extension keeps the last 200 actions, including the time, origin, and outcome.
 
