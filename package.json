@@ -22,9 +22,9 @@
   ],
   "type": "module",
   "bin": {
-    "better-browser": "./dist/mcp.js",
-    "better-browser-bridge": "./dist/bridge.js",
-    "better-browser-pair": "./dist/pair.js"
+    "better-browser": "dist/mcp.js",
+    "better-browser-bridge": "dist/bridge.js",
+    "better-browser-pair": "dist/pair.js"
   },
   "files": [
     "dist/mcp.js",
