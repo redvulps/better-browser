@@ -3,7 +3,7 @@ import { tokenPattern } from '../shared/protocol.js';
 
 // Read from a pipe; never put the token in command-line arguments or shell history.
 if (process.stdin.isTTY) {
-  console.error('Use: systemd-ask-password "Token Better Browser" | npm run --silent pair');
+  console.error('Use: systemd-ask-password "Token Better Browser" | npx -y -p @redvulps/better-browser better-browser-pair');
   process.exit(1);
 }
 let input = '';

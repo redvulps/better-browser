@@ -24,11 +24,68 @@ npx skills add redvulps/better-browser --skill better-browser
 2. Under **Installation scope**, choose **Project** for the current project or **Global** to use the skill across all your projects.
 3. Confirm the installation. Check that `better-browser` appears in `npx skills ls` for a project installation or `npx skills ls -g` for a global installation.
 
-Next, build the MCP server and register it with each client you use. [Build the project](#build-the-project) · [Agy](#agy) · [Codex CLI](#codex-cli) · [Claude Code](#claude-code) · [Cursor](#cursor)
+Next, register the MCP server with each client you use. [Configure an MCP client](#configure-an-mcp-client) · [Agy](#agy) · [Codex CLI](#codex-cli) · [Claude Code](#claude-code) · [Cursor](#cursor)
 
-## Build the project
+## Configure an MCP client
 
-With Node.js 22.13 or later installed, run the following commands to build the extension and the MCP server.
+With Node.js 22.13 or later installed, no clone or build is needed. Add a server named `better-browser` with the `stdio` transport running `npx -y @redvulps/better-browser`.
+
+Once the server loads, ask your agent to list available browsers. Its `list_browsers` tool can discover a browser before you pair it.
+
+### Agy
+
+Register the server with `npx`. Use the `/better-browser` skill to route browser requests to this server. Agy’s built-in `/browser` command opens its own browser tool.
+
+```sh
+agy mcp add better-browser npx -y @redvulps/better-browser
+```
+
+Open a new Agy session and enter `/skills` to check that `better-browser` is listed.
+
+If you’re developing the skill or server from a local clone, run `npm ci`, `npm run build`, and `./scripts/install-agy.sh`. The install script registers the MCP server and links the skill and the global browser routing rule to your working copy.
+
+### Codex CLI
+
+Register the server with `npx`.
+
+```sh
+codex mcp add better-browser -- npx -y @redvulps/better-browser
+```
+
+Start a new Codex session and look for `better-browser` in `/mcp`. With the default settings, clients running under the same OS account and using the same bridge can reuse the pairing.
+
+### Claude Code
+
+Register the server for your user account.
+
+```sh
+claude mcp add --scope user --transport stdio better-browser -- npx -y @redvulps/better-browser
+```
+
+Open Claude Code and enter `/mcp` to check that `better-browser` is connected. [Claude Code MCP guide](https://code.claude.com/docs/en/mcp)
+
+### Cursor
+
+Add `better-browser` to `mcpServers` in `~/.cursor/mcp.json`.
+
+```json
+{
+  "mcpServers": {
+    "better-browser": {
+      "command": "npx",
+      "args": ["-y", "@redvulps/better-browser"]
+    }
+  }
+}
+```
+
+Open a chat in Agent mode and ask “List the browsers available through Better Browser.” [Cursor MCP guide](https://cursor.com/docs/mcp)
+
+<a id="build-the-project"></a>
+
+## Build from source
+
+If you want to contribute or run a local build instead of `@redvulps/better-browser` from npm, clone the repository and build both the extension and the MCP server with Node.js 22.13 or later.
 
 ```sh
 git clone https://github.com/redvulps/better-browser.git
@@ -37,65 +94,12 @@ npm ci
 npm run build
 ```
 
-## Configure an MCP client
-
-In your agent’s MCP settings, add a server named `better-browser` with the `stdio` transport. Set the command to the Node.js executable and pass the absolute path to `dist/mcp.js` as its only argument. Run these commands from the repository directory to get both paths.
+To point an MCP client at your local build, set the command to the Node.js executable and pass the absolute path to `dist/mcp.js` as its only argument. Run these commands from the repository directory to get both paths.
 
 ```sh
 node -p process.execPath
 node -p "require('node:path').resolve('dist/mcp.js')"
 ```
-
-Once the server loads, ask your agent to list available browsers. Its `list_browsers` tool can discover a browser before you pair it.
-
-### Agy
-
-Register the server from the directory where you built the project. Use the `/better-browser` skill to route browser requests to this server. Agy’s built-in `/browser` command opens its own browser tool.
-
-```sh
-agy mcp add better-browser "$(node -p process.execPath)" "$PWD/dist/mcp.js"
-```
-
-Open a new Agy session and enter `/skills` to check that `better-browser` is listed.
-
-If you’re developing the skill, run `npm ci`, `npm run build`, and `./scripts/install-agy.sh` in your clone. The install script registers the MCP server and links the skill and the global browser routing rule to your working copy.
-
-### Codex CLI
-
-From the directory where you built the project, register the server.
-
-```sh
-codex mcp add better-browser -- "$(node -p process.execPath)" "$PWD/dist/mcp.js"
-```
-
-Start a new Codex session and look for `better-browser` in `/mcp`. With the default settings, clients running under the same OS account and using the same bridge can reuse the pairing.
-
-### Claude Code
-
-From the directory where you built the project, register the server for your user account.
-
-```sh
-claude mcp add --scope user --transport stdio better-browser -- "$(node -p process.execPath)" "$PWD/dist/mcp.js"
-```
-
-Open Claude Code and enter `/mcp` to check that `better-browser` is connected. [Claude Code MCP guide](https://code.claude.com/docs/en/mcp)
-
-### Cursor
-
-Add `better-browser` to `mcpServers` in `~/.cursor/mcp.json`. Replace the example paths with the absolute paths to Node.js and the built server on your machine. [Find your paths](#configure-an-mcp-client)
-
-```json
-{
-  "mcpServers": {
-    "better-browser": {
-      "command": "/path/to/node",
-      "args": ["/path/to/better-browser/dist/mcp.js"]
-    }
-  }
-}
-```
-
-Open a chat in Agent mode and ask “List the browsers available through Better Browser.” [Cursor MCP guide](https://cursor.com/docs/mcp)
 
 ## Connect your browser
 
@@ -113,7 +117,7 @@ To update an unpacked installation, rebuild or copy the new files into the same 
 On Linux, you can also enter the token in a terminal to keep it out of chat history.
 
 ```sh
-systemd-ask-password "Better Browser token" | npm run --silent pair
+systemd-ask-password "Better Browser token" | npx -y -p @redvulps/better-browser better-browser-pair
 ```
 
 ## Run the browser and bridge on different computers
@@ -123,12 +127,12 @@ The extension opens an outbound WebSocket connection to the bridge and checks th
 ```sh
 BETTER_BROWSER_HOST=0.0.0.0 BETTER_BROWSER_PORT=8717 \
 BETTER_BROWSER_CERT=/path/to/fullchain.pem BETTER_BROWSER_KEY=/path/to/privkey.pem \
-npm run bridge
+npx -y -p @redvulps/better-browser better-browser-bridge
 ```
 
 ```sh
 agy mcp add --env BETTER_BROWSER_URL=https://agent.example.net:8717 better-browser \
-  "$(node -p process.execPath)" "$PWD/dist/mcp.js"
+  npx -y @redvulps/better-browser
 ```
 
 Set the bridge address in the extension popup to `wss://agent.example.net:8717/browser`. The Node.js process running the MCP server must also trust the certificate. For a private certificate authority, include `--env NODE_EXTRA_CA_CERTS=/path/to/ca.pem` in the `agy mcp add` command. Alternatively, keep the bridge on loopback and forward `/browser` through an HTTPS reverse proxy with WebSocket support. An MCP server on the bridge host can then keep its default address.
