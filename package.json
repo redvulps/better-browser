@@ -1,14 +1,46 @@
 {
-  "name": "agy-better-browser",
+  "name": "@redvulps/better-browser",
   "version": "0.5.0",
-  "private": true,
+  "description": "MCP server and bridge for Better Browser — let AI agents operate tabs in your Chrome or Brave profile",
+  "license": "MIT",
+  "homepage": "https://github.com/redvulps/better-browser#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/redvulps/better-browser.git"
+  },
+  "bugs": {
+    "url": "https://github.com/redvulps/better-browser/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "browser",
+    "chrome",
+    "brave",
+    "ai-agent",
+    "automation"
+  ],
   "type": "module",
+  "bin": {
+    "better-browser": "./dist/mcp.js",
+    "better-browser-bridge": "./dist/bridge.js",
+    "better-browser-pair": "./dist/pair.js"
+  },
+  "files": [
+    "dist/mcp.js",
+    "dist/bridge.js",
+    "dist/pair.js"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=22.13"
   },
   "scripts": {
     "check": "tsc --noEmit",
     "build": "npm run check && node build.mjs",
+    "prepack": "npm run build",
     "package": "npm run build && cd dist/extension && rm -f ../better-browser.zip && zip -qrX ../better-browser.zip .",
     "bridge": "node dist/bridge.js",
     "pair": "node dist/pair.js",
