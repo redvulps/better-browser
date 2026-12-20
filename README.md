@@ -1,34 +1,22 @@
 # Better Browser
 
-Better Browser lets an AI agent work in your Chrome or Brave profile. Each conversation gets its own tab group and can use the accounts you’re already signed in to. Any agent that can launch a Model Context Protocol (MCP) server over `stdio` and call its tools can use Better Browser. The optional skill teaches the agent how to pair with a browser and manage its tabs.
+Better Browser lets an AI agent work in your Chrome or Brave profile. Each conversation gets its own tab group and can use the accounts you’re already signed in to. Any agent that can launch a Model Context Protocol (MCP) server over `stdio` and call its tools can use Better Browser. For normal use, no repository clone or local build is needed: install the extension and run [`@redvulps/better-browser`](https://www.npmjs.com/package/@redvulps/better-browser) from npm via `npx`. The optional skill teaches the agent how to pair with a browser and manage its tabs.
 
-## Download the extension
+<a id="download-the-extension"></a>
+
+## Install the extension
+
+Install **Better Browser** in Chrome or Brave from the Chrome Web Store, or download the signed CRX on Linux:
 
 [Download the latest signed extension (better-browser.crx)](https://github.com/redvulps/better-browser/releases/latest/download/better-browser.crx)
 
-Chrome on Linux supports self-hosted CRX packages. On Windows and macOS, Chrome normally distributes packaged extensions through the Chrome Web Store. To run a developer build, load the unpacked extension using the instructions below. [Chrome distribution guide](https://developer.chrome.com/docs/extensions/how-to/distribute/host-on-linux) · [Build the project](#build-the-project) · [Connect your browser](#connect-your-browser)
+Chrome on Linux supports self-hosted CRX packages. On Windows and macOS, Chrome normally distributes packaged extensions through the Chrome Web Store. [Chrome distribution guide](https://developer.chrome.com/docs/extensions/how-to/distribute/host-on-linux) · [Configure an MCP client](#configure-an-mcp-client) · [Connect your browser](#connect-your-browser)
 
-When you push a tag such as `v0.3.3` that matches the version in `extension/manifest.json`, GitHub Actions builds the extension, signs the CRX with the `CRX_PRIVATE_KEY` repository secret, and attaches it to the release. For a one-off build, select **Run workflow** on the `main` branch and download the **better-browser-crx** artifact from the run. [Build extension workflow](https://github.com/redvulps/better-browser/actions/workflows/extension.yml)
-
-<a id="instalando-a-skill"></a>
-
-## Installing the skill
-
-To choose which agents get the skill, open a terminal in your project directory and run the installer.
-
-```sh
-npx skills add redvulps/better-browser --skill better-browser
-```
-
-1. Select the agents you use on this machine, such as **Antigravity CLI (Agy)**, **Codex**, **Claude Code**, or **Cursor**. Agents in the **Universal** group are already included. If the installer detects only one agent, it may select it automatically.
-2. Under **Installation scope**, choose **Project** for the current project or **Global** to use the skill across all your projects.
-3. Confirm the installation. Check that `better-browser` appears in `npx skills ls` for a project installation or `npx skills ls -g` for a global installation.
-
-Next, register the MCP server with each client you use. [Configure an MCP client](#configure-an-mcp-client) · [Agy](#agy) · [Codex CLI](#codex-cli) · [Claude Code](#claude-code) · [Cursor](#cursor)
+If you want to load an unpacked build or contribute to the project, see [Development and local builds](#build-the-project).
 
 ## Configure an MCP client
 
-With Node.js 22.13 or later installed, no clone or build is needed. Add a server named `better-browser` with the `stdio` transport running `npx -y @redvulps/better-browser`.
+**No repository clone or local build is required.** With Node.js 22.13 or later installed, add a server named `better-browser` with the `stdio` transport running `npx -y @redvulps/better-browser`.
 
 Once the server loads, ask your agent to list available browsers. Its `list_browsers` tool can discover a browser before you pair it.
 
@@ -41,8 +29,6 @@ agy mcp add better-browser npx -y @redvulps/better-browser
 ```
 
 Open a new Agy session and enter `/skills` to check that `better-browser` is listed.
-
-If you’re developing the skill or server from a local clone, run `npm ci`, `npm run build`, and `./scripts/install-agy.sh`. The install script registers the MCP server and links the skill and the global browser routing rule to your working copy.
 
 ### Codex CLI
 
@@ -81,29 +67,23 @@ Add `better-browser` to `mcpServers` in `~/.cursor/mcp.json`.
 
 Open a chat in Agent mode and ask “List the browsers available through Better Browser.” [Cursor MCP guide](https://cursor.com/docs/mcp)
 
-<a id="build-the-project"></a>
+<a id="instalando-a-skill"></a>
 
-## Build from source
+## Installing the skill
 
-If you want to contribute or run a local build instead of `@redvulps/better-browser` from npm, clone the repository and build both the extension and the MCP server with Node.js 22.13 or later.
-
-```sh
-git clone https://github.com/redvulps/better-browser.git
-cd better-browser
-npm ci
-npm run build
-```
-
-To point an MCP client at your local build, set the command to the Node.js executable and pass the absolute path to `dist/mcp.js` as its only argument. Run these commands from the repository directory to get both paths.
+To choose which agents get the skill, open a terminal in your project directory and run the installer.
 
 ```sh
-node -p process.execPath
-node -p "require('node:path').resolve('dist/mcp.js')"
+npx skills add redvulps/better-browser --skill better-browser
 ```
+
+1. Select the agents you use on this machine, such as **Antigravity CLI (Agy)**, **Codex**, **Claude Code**, or **Cursor**. Agents in the **Universal** group are already included. If the installer detects only one agent, it may select it automatically.
+2. Under **Installation scope**, choose **Project** for the current project or **Global** to use the skill across all your projects.
+3. Confirm the installation. Check that `better-browser` appears in `npx skills ls` for a project installation or `npx skills ls -g` for a global installation.
+
+Next, make sure the MCP server is registered with each client you use. [Configure an MCP client](#configure-an-mcp-client) · [Agy](#agy) · [Codex CLI](#codex-cli) · [Claude Code](#claude-code) · [Cursor](#cursor)
 
 ## Connect your browser
-
-For an unpacked build, open `chrome://extensions` or `brave://extensions` in the profile you want to use. Enable **Developer mode**, click **Load unpacked**, and select `dist/extension`. If the browser runs on another computer, copy that directory there first.
 
 The extension follows your browser’s interface language. It supports English, Brazilian Portuguese, and Spanish, and uses English for other languages.
 
@@ -111,8 +91,6 @@ The extension follows your browser’s interface language. It supports English, 
 2. Ask your agent to “List the browsers available through Better Browser.” In Agy, you can also enter `/better-browser`. At the default address, the MCP server starts a local bridge as needed. It may take a few seconds for the browser to appear on first use.
 3. Choose a browser. For first-time pairing, open **Access token** in the extension, click **Show token**, and give the token to your client. The MCP server verifies it with the selected browser before saving it in a local file with mode `0600`. The pairing persists across sessions. A failed attempt preserves the previous credential. A token entered in chat may remain in the client’s conversation history.
 4. Ask the agent to open a site. It uses the signed-in browser profile and opens the conversation’s tabs in a group labeled **BetterBrowser** in every client. Click **Pause** to suspend control or **Resume** to continue.
-
-To update an unpacked installation, rebuild or copy the new files into the same `dist/extension` directory, then click **Reload** on the extension card. This keeps your existing token. When upgrading to version 0.3, approve the tab group and HTTP/HTTPS site permissions if prompted. Restart any older bridge you started manually, and open a new agent session to load the updated MCP tools.
 
 On Linux, you can also enter the token in a terminal to keep it out of chat history.
 
@@ -155,8 +133,6 @@ The agent can read text and HTML controls in the main document, click a control 
 
 In controlled tabs, a virtual pointer moves to each target before the agent clicks or fills a field. The tip marks the interaction point. It stays at its last position across reloads and navigation in the same tab. If you prefer reduced motion, the pointer jumps directly to the target.
 
-The shared protocol lives in `src/shared`, the MCP server in `src/agent`, the authenticated bridge session in `src/bridge`, and the browser interaction code in `src/extension`.
-
 ## Screenshots and video
 
 Ask your agent to “take a screenshot of this tab”, “capture the full page”, or “record this workflow and send me the video”. The agent uses the same `browser` tool and `sessionId` as the rest of the conversation.
@@ -172,9 +148,47 @@ Screenshots hide the virtual pointer and click halo. The video includes them. Th
 
 Files are saved under `~/Downloads/BetterBrowser` on the machine running the MCP server. Set `BETTER_BROWSER_ARTIFACT_DIR` in the MCP server environment to choose another directory.
 
-Version 0.5 adds the Chrome debugger permission to capture a specific session tab and the offscreen permission to encode video. When updating an unpacked installation, rebuild, reload the extension, restart the bridge, and start a new agent session. Once the extension permissions are granted, the agent can take screenshots and start and stop recordings directly. [Chrome debugger API](https://developer.chrome.com/docs/extensions/reference/api/debugger)
+Version 0.5 adds the Chrome debugger permission to capture a specific session tab and the offscreen permission to encode video. Once the extension permissions are granted, the agent can take screenshots and start and stop recordings directly. [Chrome debugger API](https://developer.chrome.com/docs/extensions/reference/api/debugger)
 
-## Tests
+<a id="build-the-project"></a>
+
+## Development and local builds
+
+*You do not need to clone or build the repository to use Better Browser. Use this section only to run a local build, load an unpacked extension, or contribute.*
+
+With Node.js 22.13 or later installed, clone the repository and build both the extension and the MCP server:
+
+```sh
+git clone https://github.com/redvulps/better-browser.git
+cd better-browser
+npm ci
+npm run build
+```
+
+To point an MCP client at your local build instead of `@redvulps/better-browser` from npm, set the command to the Node.js executable and pass the absolute path to `dist/mcp.js` as its only argument. Run these commands from the repository directory to get both paths:
+
+```sh
+node -p process.execPath
+node -p "require('node:path').resolve('dist/mcp.js')"
+```
+
+If you’re developing the skill or server in Agy from a local clone, run `./scripts/install-agy.sh` after building. The install script registers the local MCP server and links the skill and global browser routing rule to your working copy.
+
+### Loading an unpacked extension
+
+Open `chrome://extensions` or `brave://extensions` in the profile you want to use. Enable **Developer mode**, click **Load unpacked**, and select `dist/extension`. If the browser runs on another computer, copy that directory there first.
+
+To update an unpacked installation, rebuild or copy the new files into the same `dist/extension` directory, then click **Reload** on the extension card. This keeps your existing token. When upgrading from older versions, approve any new permissions (such as tab groups, HTTP/HTTPS site access, debugger, or offscreen) if prompted. Restart any older bridge you started manually, and open a new agent session to load the updated MCP tools.
+
+### Source layout
+
+The shared protocol lives in `src/shared`, the MCP server in `src/agent`, the authenticated bridge session in `src/bridge`, and the browser interaction code in `src/extension`.
+
+### Releases and CI
+
+When you push a tag such as `v0.5.1` that matches the version in both `extension/manifest.json` and `package.json`, GitHub Actions runs [`.github/workflows/extension.yml`](.github/workflows/extension.yml) to build and sign `better-browser.crx` (with the `CRX_PRIVATE_KEY` repository secret), package `better-browser.zip`, attach both to the GitHub Release, and publish `@redvulps/better-browser` to npm via Trusted Publishing (OIDC). For a one-off extension build, select **Run workflow** on the `main` branch and download the **better-browser-crx** or **better-browser-zip** artifact from the run. [Build extension workflow](https://github.com/redvulps/better-browser/actions/workflows/extension.yml)
+
+### Tests
 
 The integration tests use the official MCP client, a local bridge, and temporary Chromium profiles with the extension installed. On Linux, install Xvfb and run the following commands from the repository directory.
 
