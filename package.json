@@ -1,6 +1,6 @@
 {
   "name": "@redvulps/better-browser",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "MCP server and bridge for Better Browser — let AI agents operate tabs in your Chrome or Brave profile",
   "license": "MIT",
   "homepage": "https://github.com/redvulps/better-browser#readme",

@@ -6,7 +6,7 @@ import { credential, defaultCredential, Pairings } from './credential.js';
 import { base, call, discover } from './bridge.js';
 import { receiveMedia } from './media.js';
 
-const server = new McpServer({ name: 'better-browser', version: '0.5.0' });
+const server = new McpServer({ name: 'better-browser', version: '0.5.1' });
 const pairs = new Pairings(base.origin);
 let selection = pairs.selected();
 type ToolReply = Reply & { image?: string };
